@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Johnson Godstime - Software Developer</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: #f0f2f5; 
+            color: #333; 
+            line-height: 1.6; 
+        }
+        .container { 
+            max-width: 900px; 
+            margin: 30px auto; 
+            background: white; 
+            box-shadow: 0 5px 25px rgba(0,0,0,0.15); 
+            border-radius: 10px; 
+            overflow: hidden;
+        }
+        .header { 
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); 
+            color: white; 
+            padding: 50px 40px; 
+            text-align: center; 
+        }
+        .header h1 { 
+            font-size: 2.8em; 
+            margin-bottom: 10px; 
+            letter-spacing: 1px; 
+        }
+        .header .title { 
+            font-size: 1.3em; 
+            opacity: 0.95; 
+            margin-bottom: 25px; 
+            font-weight: 300;
+        }
+        .contact-info { 
+            display: flex; 
+            justify-content: center; 
+            flex-wrap: wrap; 
+            gap: 25px; 
+            font-size: 0.95em;
+        }
+        .contact-info a { 
+            color: white; 
+            text-decoration: none; 
+            opacity: 0.9;
+            transition: opacity 0.3s;
+        }
+        .contact-info a:hover { opacity: 1; text-decoration: underline; }
+        .content { padding: 50px 40px; }
+        .section { margin-bottom: 35px; }
+        .section-title { 
+            color: #1e3c72; 
+            font-size: 1.4em; 
+            font-weight: bold; 
+            border-bottom: 3px solid #1e3c72; 
+            padding-bottom: 12px; 
+            margin-bottom: 25px; 
+            text-transform: uppercase; 
+            letter-spacing: 1px; 
+        }
+        .summary { 
+            background: #f8f9fa; 
+            padding: 25px; 
+            border-left: 5px solid #1e3c72; 
+            font-size: 1.05em;
+            border-radius: 0 8px 8px 0;
+        }
+        .skills-grid { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 25px; 
+        }
+        .skill-category h4 { 
+            color: #2a5298; 
+            margin-bottom: 12px; 
+            font-size: 1.1em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .skill-category ul { list-style: none; }
+        .skill-category li { 
+            padding: 5px 0; 
+            padding-left: 20px; 
+            position: relative;
+            font-size: 0.95em;
+        }
+        .skill-category li:before { 
+            content: "▸"; 
+            color: #1e3c72; 
+            position: absolute; 
+            left: 0;
+            font-weight: bold;
+        }
+        .project { 
+            background: #f8f9fa; 
+            padding: 30px; 
+            border-radius: 10px; 
+            border: 1px solid #e0e0e0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .project-header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: start; 
+            margin-bottom: 20px; 
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .project-title { 
+            font-size: 1.5em; 
+            color: #1e3c72; 
+            font-weight: bold; 
+        }
+        .project-meta { 
+            color: #666; 
+            font-size: 0.95em; 
+            margin-top: 5px; 
+        }
+        .project-badge { 
+            background: #1e3c72; 
+            color: white; 
+            padding: 6px 15px; 
+            border-radius: 20px; 
+            font-size: 0.85em;
+            font-weight: 500;
+        }
+        .project-desc { 
+            color: #555; 
+            margin-bottom: 20px;
+            font-size: 1.05em;
+        }
+        .contributions { margin-top: 20px; }
+        .contribution-item { 
+            margin-bottom: 18px; 
+            padding-left: 25px; 
+            position: relative;
+            background: white;
+            padding: 15px 15px 15px 25px;
+            border-radius: 8px;
+            border-left: 3px solid #2a5298;
+        }
+        .contribution-item h4 { 
+            color: #1e3c72; 
+            font-size: 1em; 
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .contribution-item p { 
+            font-size: 0.95em; 
+            color: #555;
+            line-height: 1.5;
+        }
+        .tech-stack { 
+            margin-top: 20px; 
+            padding: 15px; 
+            background: white;
+            border-radius: 8px;
+            font-size: 0.95em;
+            color: #555;
+        }
+        .tech-stack strong { color: #1e3c72; }
+        .outcome { 
+            background: #e8f4f8; 
+            padding: 20px; 
+            border-radius: 8px; 
+            margin-top: 20px; 
+            border-left: 4px solid #2a5298;
+            font-size: 0.95em;
+        }
+        .outcome strong { color: #1e3c72; }
+        .education-item h3 { 
+            color: #1e3c72; 
+            font-size: 1.2em;
+            margin-bottom: 5px;
+        }
+        .education-details { 
+            color: #666; 
+            font-size: 0.95em; 
+            margin: 8px 0;
+        }
+        .education-focus { 
+            font-size: 0.95em; 
+            margin-top: 12px;
+            color: #555;
+        }
+        .vision-box { 
+            background: linear-gradient(135deg, #f8f9fa 0%, #e8f4f8 100%);
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid #d0e0e8;
+        }
+        .footer { 
+            text-align: center; 
+            padding: 25px; 
+            background: #f8f9fa; 
+            color: #666; 
+            font-size: 0.85em; 
+            border-top: 1px solid #e0e0e0;
+        }
+        @media print {
+            body { background: white; }
+            .container { box-shadow: none; margin: 0; border-radius: 0; }
+        }
+        @media (max-width: 768px) {
+            .skills-grid { grid-template-columns: 1fr; }
+            .header h1 { font-size: 2em; }
+            .content { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Johnson Godstime</h1>
+            <div class="title">Software Developer | UI/UX Designer | Firebase & Supabase Specialist</div>
+            <div class="contact-info">
+                <span>📧 <a href="mailto:johnsongodstim4@gmail.com">johnsongodstim4@gmail.com</a></span>
+                <span>📱 08080657587</span>
+                <span>🌍 Port Harcourt, Nigeria</span>
+                <span>💻 <a href="https://github.com/Godstim3" target="_blank">github.com/Godstim3</a></span>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="section">
+                <div class="summary">
+                    Full-stack developer with hands-on experience in UI/UX design, database architecture, and authentication systems. Recently co-developed <strong>MEDIFETCH</strong>, a healthcare ecosystem app that secured investor interest for its innovative approach to connecting patients with healthcare providers. Proficient in React, Kotlin with Jetpack Compose, and backend technologies including Firebase and Supabase.
+                </div>
+            </div>
+            
+            <div class="section">
+                <div class="section-title">Technical Skills</div>
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h4>💻 Frontend & Mobile</h4>
+                        <ul>
+                            <li>React</li>
+                            <li>Kotlin + Jetpack Compose</li>
+                            <li>HTML, CSS, JavaScript</li>
+                            <li>Bootstrap, Tailwind CSS</li>
+                        </ul>
+                    </div>
+                    <div class="skill-category">
+                        <h4>🗄️ Backend & Database</h4>
+                        <ul>
+                            <li>Firebase (Auth, Firestore)</li>
+                            <li>Supabase (PostgreSQL, PostgREST)</li>
+                            <li>Node.js</li>
+                            <li>Row Level Security (RLS)</li>
+                        </ul>
+                    </div>
+                    <div class="skill-category">
+                        <h4>🎨 Design & Prototyping</h4>
+                        <ul>
+                            <li>Figma</li>
+                            <li>Adobe Photoshop</li>
+                            <li>Canva</li>
+                            <li>UI/UX Design Systems</li>
+                        </ul>
+                    </div>
+                    <div class="skill-category">
+                        <h4>🛠️ Tools & Workflow</h4>
+                        <ul>
+                            <li>Git & GitHub</li>
+                            <li>VS Code</li>
+                            <li>Chrome DevTools</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <div class="section-title">Featured Project</div>
+                <div class="project">
+                    <div class="project-header">
+                        <div>
+                            <div class="project-title">MEDIFETCH</div>
+                            <div class="project-meta">Lead UI/UX Designer & Backend Developer | Team of 5 | 2025</div>
+                        </div>
+                        <span class="project-badge">Healthcare Ecosystem</span>
+                    </div>
+                    
+                    <p class="project-desc">A comprehensive health-tech platform connecting patients with healthcare providers, laboratories, and pharmacies — with doorstep medication delivery.</p>
+                    
+                    <div class="contributions">
+                        <div class="contribution-item">
+                            <h4>🎨 UI/UX Design</h4>
+                            <p>Designed complete user interface screens ensuring intuitive navigation and visual consistency across patient, provider, and pharmacy interfaces.</p>
+                        </div>
+                        
+                        <div class="contribution-item">
+                            <h4>🔐 Authentication & Security</h4>
+                            <p>Implemented dual authentication systems using Firebase Auth and Supabase Auth with secure user flows and deep platform knowledge.</p>
+                        </div>
+                        
+                        <div class="contribution-item">
+                            <h4>🗄️ Database Architecture</h4>
+                            <p>Designed application database using Supabase PostgreSQL, wrote complex PostgREST queries, and implemented Row Level Security policies.</p>
+                        </div>
+                        
+                        <div class="contribution-item">
+                            <h4>⚙️ Core Functionality</h4>
+                            <p>Built core application logic for patient-to-provider matching and integrated lab/pharmacy networks with real-time data synchronization.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="tech-stack">
+                        <strong>Tech Stack:</strong> Kotlin, Jetpack Compose, React, Node.js, Firebase, Supabase (PostgreSQL, PostgREST), Figma
+                    </div>
+                    
+                    <div class="outcome">
+                        <strong>🎯 Outcome:</strong> Successfully presented to investors who expressed funding interest and requested ROI projections — validating market demand and technical execution.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <div class="section-title">Education</div>
+                <div class="education-item">
+                    <h3>NIIT Port Harcourt</h3>
+                    <div class="education-details">Software Engineering | 2024 – 2026 (Expected) | Port Harcourt, Nigeria</div>
+                    <div class="education-focus">
+                        <strong>Focus Areas:</strong> Full-Stack Web & Mobile Development, Database Design & Management, UI/UX Design Principles, Cloud Services Integration (Firebase, Supabase)
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <div class="section-title">Vision</div>
+                <div class="vision-box">
+                    I see programming as logic-powered problem solving — transforming everyday challenges into revenue-generating, life-improving solutions. <strong>Future Direction:</strong> Expanding into mechatronics, combining electronics, mechanics, and programming to build intelligent hardware-software systems.
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            References available upon request | Built with ❤️ by Johnson Godstime
+        </div>
+    </div>
+</body>
+</html>
